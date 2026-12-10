@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215932-46AD-EliassonNondegeneracyForBiHamiltonianCharacteristicMap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can the characteristic map $\\Phi$ of such a compatible symplectic pair have an Eliasson-nondegenerate critical point? The question asks for existence in some positive number $n$ of degrees of freedom.",
+          "title": "Eliasson Nondegeneracy for a Bi-Hamiltonian Characteristic Map",
+          "value": "The question asks whether a characteristic map built from a symplectic recursion operator can exhibit the nondegenerate singularities studied in symplectic integrable systems."
+        },
+        "zh": {
+          "statement": "这样的相容辛对所定义的特征映射 $\\Phi$ 能否具有 Eliasson 意义下的非退化临界点？这里问的是在某个正自由度数 $n$ 下是否存在这样的例子。",
+          "title": "双哈密顿特征映射的 Eliasson 非退化奇点",
+          "value": "本题考察由辛递推算子构造的特征映射，能否出现辛可积系统中的非退化奇点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section 12, Problem 75, PDF page 71. The setup starts on PDF page 70.",
+        "path": "README.md",
+        "prior_credit": "The existence question is explicitly posed by Bolsinov, Konyaev and Matveev. Eliasson’s normal-form work supplies the terminology for nondegeneracy.",
+        "revision": "82e5dbd25e5312a85bbe080b4ba57adecb7c1ba8",
+        "sha256": "4ae2d1e28e595617c7d09bdc5cfa02cd6d948df5dee08f3affc8b606a4e18d8d"
+      },
+      "state": "preparing",
+      "target_digest": "5a1556a57211e90448a46502dda1bcf1e8b3948f5090864689487bf9b85ff8f3"
+    }
+  }
 }
