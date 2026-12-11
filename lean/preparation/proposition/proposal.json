@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Can the characteristic map $\\Phi$ of such a compatible symplectic pair have an Eliasson-nondegenerate critical point? The question asks for existence in some positive number $n$ of degrees of freedom.",
+      "id": "existence",
+      "lean_fragment": "def wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∃ n : ℕ,\n      let I := Fin n ⊕ Fin n\n      let E := I → ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\geq 1$. Let $M$ be a smooth real manifold of dimension $2n$ with two distinct symplectic forms $\\omega_0$ and $\\omega_1$. Compatibility means that every constant real linear combination of the inverse Poisson tensors is Poisson.",
+      "id": "symplectic-pair",
+      "lean_fragment": "      let J : Matrix I I ℝ := fun i j =>\n        match i, j with\n        | Sum.inl a, Sum.inr b => if a = b then 1 else 0\n        | Sum.inr a, Sum.inl b => if a = b then -1 else 0\n        | _, _ => 0\n      let symplForm : E → E → ℝ := fun v w =>\n        Finset.univ.sum fun i => Finset.univ.sum fun j => v i * J i j * w j\n      let coordDeriv : (E → ℝ) → E → I → ℝ := fun f x i =>\n        fderiv ℝ f x (fun j => if j = i then 1 else 0)\n      let jacobi : (E → Matrix I I ℝ) → E → Prop := fun Q x =>\n        ∀ i j k : I,\n          (Finset.univ.sum fun l =>\n            Q x i l * coordDeriv (fun y => Q y j k) x l +\n            Q x j l * coordDeriv (fun y => Q y k i) x l +\n            Q x k l * coordDeriv (fun y => Q y i j) x l) = 0\n      ∃ (U : Set E) (W B : E → Matrix I I ℝ) (phi : E → Fin n → ℝ),\n        let dphi := fderiv ℝ phi (0 : E)\n        0 < n ∧ IsOpen U ∧ (0 : E) ∈ U ∧\n        (∀ i j : I,\n          ContDiffOn ℝ ⊤ (fun x => W x i j) U ∧\n          ContDiffOn ℝ ⊤ (fun x => B x i j) U) ∧\n        ContDiffOn ℝ ⊤ phi U ∧\n        (∃ x ∈ U, W x ≠ J) ∧\n        (∀ x ∈ U, (W x).transpose = -W x ∧ W x * B x = 1 ∧ B x * W x = 1) ∧\n        (∀ (a b : ℝ) (x : E), x ∈ U → jacobi (fun y => a • (-J) + b • B y) x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $P=\\omega_0^{-1}\\omega_1$. Define the reduced characteristic coefficients by\n$$\n\\det(t\\,\\mathrm{Id}-P_x)=\\bigl(t^n-\\sigma_1(x)t^{n-1}-\\cdots-\\sigma_n(x)\\bigr)^2.\n$$\nThe characteristic map is $\\Phi=(\\sigma_1,\\ldots,\\sigma_n)\\colon M\\to\\mathbb R^n$.",
+      "id": "characteristic-map",
+      "lean_fragment": "        (∀ x ∈ U,\n          Matrix.charpoly ((-J) * W x) =\n            (Polynomial.X ^ n -\n              Finset.univ.sum (fun i : Fin n =>\n                Polynomial.C (phi x i) * Polynomial.X ^ (n - (i.val + 1)))) ^ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Regard it as a momentum map for $\\omega_0$, with pairwise Poisson-commuting components and full differential rank almost everywhere.",
+      "id": "momentum-map",
+      "lean_fragment": "        (∀ x ∈ U, ∀ i j : Fin n,\n          (Finset.univ.sum fun a => Finset.univ.sum fun b =>\n            coordDeriv (fun y => phi y i) x a * (-J) a b *\n              coordDeriv (fun y => phi y j) x b) = 0) ∧\n        (MeasureTheory.volume : MeasureTheory.Measure E)\n          {x | x ∈ U ∧ ¬ Function.Surjective (fderiv ℝ phi x)} = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a critical point $x$, put $K=\\ker d\\Phi_x$, $r=\\operatorname{rank}d\\Phi_x<n$ and $m=n-r$. The transverse symplectic space is $K/(K\\cap K^{\\perp_{\\omega_0}})$.",
+      "id": "transverse-space",
+      "lean_fragment": "          0 < m ∧ Module.finrank ℝ (LinearMap.range dphi.toLinearMap) + m = n ∧\n          ∃ (T : R →ₗ[ℝ] E) (c : K → Fin n → ℝ),\n            (∀ u, dphi (T u) = 0) ∧\n            (∀ u v, symplForm (T u) (T v) = redOmega u v) ∧\n            (∀ v : E, dphi v = 0 →\n              ∃ u : R, ∀ w : E, dphi w = 0 → symplForm (v - T u) w = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each elliptic block uses one coordinate pair, each hyperbolic block uses one, and each focus-focus block uses two. With $e$ elliptic, $h$ hyperbolic and $f$ focus-focus blocks, $e+h+2f=m$.\n$$\n\\frac{q^2+p^2}{2},\\qquad qp,\\qquad\n\\bigl(q_1p_1+q_2p_2,\\;q_1p_2-q_2p_1\\bigr).\n$$",
+      "id": "williamson-blocks",
+      "lean_fragment": "        ∃ ke kh kf : ℕ,\n          let m := ke + kh + 2 * kf\n          let K := Fin ke ⊕ (Fin kh ⊕ (Fin kf ⊕ Fin kf))\n          let R := (K ⊕ K) → ℝ\n          let q : R → K → ℝ := fun u i => u (Sum.inl i)\n          let p : R → K → ℝ := fun u i => u (Sum.inr i)\n          let redOmega : R → R → ℝ := fun u v =>\n            Finset.univ.sum fun i : K => q u i * p v i - p u i * q v i\n          let cross : R → R → K → K → ℝ := fun u v i j =>\n            q u i * p v j + q v i * p u j\n          let williamsonHessian : K → R → R → ℝ := fun i u v =>\n            match i with\n            | Sum.inl _ => q u i * q v i + p u i * p v i\n            | Sum.inr (Sum.inl _) => cross u v i i\n            | Sum.inr (Sum.inr (Sum.inl j)) =>\n                let i' : K := Sum.inr (Sum.inr (Sum.inr j))\n                cross u v i i + cross u v i' i'\n            | Sum.inr (Sum.inr (Sum.inr j)) =>\n                let i' : K := Sum.inr (Sum.inr (Sum.inl j))\n                cross u v i' i - cross u v i i'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Eliasson nondegeneracy means that the Hessians at $x$ of the real linear combinations of the components with vanishing differential, taken on this quotient, span a Williamson Cartan subalgebra under the identification of quadratic forms with linear Hamiltonian endomorphisms. Equivalently they have a basis with the quadratic forms below in symplectic coordinates on the quotient.",
+      "id": "hessian-basis",
+      "lean_fragment": "          let combination : (Fin n → ℝ) → E → ℝ := fun c x =>\n            Finset.univ.sum fun j : Fin n => c j * phi x j\n          0 < m ∧ Module.finrank ℝ (LinearMap.range dphi.toLinearMap) + m = n ∧\n          ∃ (T : R →ₗ[ℝ] E) (c : K → Fin n → ℝ),\n            (∀ u, dphi (T u) = 0) ∧\n            (∀ u v, symplForm (T u) (T v) = redOmega u v) ∧\n            (∀ v : E, dphi v = 0 →\n              ∃ u : R, ∀ w : E, dphi w = 0 → symplForm (v - T u) w = 0) ∧\n            (∀ i : K, fderiv ℝ (combination (c i)) (0 : E) = 0) ∧\n            (∀ (i : K) (u v : R),\n              fderiv ℝ (fun x : E => fderiv ℝ (combination (c i)) x (T u)) (0 : E)\n                (T v) = williamsonHessian i u v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82e5dbd25e5312a85bbe080b4ba57adecb7c1ba8",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for one example in positive dimension. It represents the compatible forms in a Darboux chart and expresses transverse nondegeneracy using the Hessians of critical linear combinations in symplectic coordinates.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev explicitly ask this existence question in Section 12, Problem 75, of their 2026 preprint. Eliasson supplies the terminology for nondegeneracy, and Williamson supplies the three types of transverse quadratic blocks.",
+      "motivation": "The reduced characteristic coefficients of a symplectic recursion operator give a momentum map for a compatible symplectic pair. The question asks whether this map can have a critical point with a nondegenerate transverse part in the sense of Eliasson.",
+      "statement": "Can the characteristic map $\\Phi$ of such a compatible symplectic pair have an Eliasson-nondegenerate critical point? The question asks for existence in some positive number $n$ of degrees of freedom.",
+      "title": "Eliasson Nondegeneracy for a Bi-Hamiltonian Characteristic Map"
+    },
+    "zh": {
+      "contribution": "形式命题要求在某个正维数下给出一个例子。它用 Darboux 坐标表示相容辛对，并用临界线性组合的 Hessian 在横截辛坐标中刻画非退化性。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 在其 2026 年预印本第 12 节第 75 题明确提出这个存在性子问。非退化术语沿用 Eliasson，横截二次型的三类标准块沿用 Williamson。",
+      "motivation": "相容辛对的递推算子，其约化特征系数给出一个动量映射。原题询问这个映射是否能有一个临界点，使该点的横截部分满足 Eliasson 非退化条件。",
+      "statement": "这样的相容辛对所定义的特征映射 $\\Phi$ 能否具有 Eliasson 意义下的非退化临界点？这里问的是在某个正自由度数 $n$ 下是否存在这样的例子。",
+      "title": "双哈密顿特征映射的 Eliasson 非退化奇点"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215932-46AD-EliassonNondegeneracyForBiHamiltonianCharacteristicMap",
+  "review_scope": {
+    "boundary_cases": "One degree of freedom and rank zero are admitted. The corank must be positive, and any one Williamson block type may have count zero. Rank need only be full almost everywhere.",
+    "correspondence": {
+      "conclusion": "There exist a positive number of degrees of freedom and a compatible pair whose characteristic map has an Eliasson-nondegenerate critical point.",
+      "correspondence": "A Darboux chart around the chosen point gives the coordinate model in Lean. Conversely the open coordinate domain is a symplectic manifold with the same characteristic polynomial, rank and transverse Hessian conditions.",
+      "definitions": "The formalization uses the signed coefficients of the monic square root of the recursion characteristic polynomial, the kernel modulo its symplectic radical, and the transverse Williamson Hessians.",
+      "hypotheses": "The domain carries two distinct compatible symplectic forms. The reduced characteristic components Poisson commute and are functionally independent almost everywhere in the momentum-map setup of Section 12.",
+      "reviewer": "site-review-iSHwxxHEPliCYJLsEWASn7i1HmEncEgAYAi-FgMxA4o",
+      "scope": "The frozen proposition covers the explicit existence subquestion of Problem 75. The preceding sentence invites a broader study of singularities and leaves the classification or normal form to be specified.",
+      "source_statement": "The final sentence of Problem 75 on PDF page 71 asks whether the characteristic map in the bi-Hamiltonian setup can have an Eliasson-nondegenerate singularity."
+    },
+    "dependencies": "The correspondence uses Darboux coordinates, the symplectic and nondegenerate Poisson correspondence, the momentum-map null-set condition, and the Williamson description of the Hessian span.",
+    "domains": "The geometric setup is a smooth real manifold of even positive dimension. The Lean model uses an open subset of a finite real coordinate space and the finite real coefficient space of the momentum map.",
+    "nonvacuity": "The target requires an open neighborhood containing the critical point, smooth invertible symplectic forms, full rank off a null set, and a full basis of transverse Williamson Hessians.",
+    "preparer": "site-publication-82e5dbd25e5312a85bbe080b4ba57adecb7c1ba8",
+    "reviewer": "site-review-iSHwxxHEPliCYJLsEWASn7i1HmEncEgAYAi-FgMxA4o",
+    "source_sha256": "4ae2d1e28e595617c7d09bdc5cfa02cd6d948df5dee08f3affc8b606a4e18d8d",
+    "target_digest": "5a1556a57211e90448a46502dda1bcf1e8b3948f5090864689487bf9b85ff8f3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 12, Problem 75, PDF page 71. The setup starts on PDF page 70.",
+    "path": "README.md",
+    "prior_credit": "The existence question is explicitly posed by Bolsinov, Konyaev and Matveev. Eliasson’s normal-form work supplies the terminology for nondegeneracy.",
+    "revision": "82e5dbd25e5312a85bbe080b4ba57adecb7c1ba8",
+    "sha256": "4ae2d1e28e595617c7d09bdc5cfa02cd6d948df5dee08f3affc8b606a4e18d8d"
+  },
+  "source_digest": "4ae2d1e28e595617c7d09bdc5cfa02cd6d948df5dee08f3affc8b606a4e18d8d",
+  "sources": {
+    "README.md": {
+      "sha256": "4ae2d1e28e595617c7d09bdc5cfa02cd6d948df5dee08f3affc8b606a4e18d8d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∃ n : ℕ,\n      let I := Fin n ⊕ Fin n\n      let E := I → ℝ\n      let J : Matrix I I ℝ := fun i j =>\n        match i, j with\n        | Sum.inl a, Sum.inr b => if a = b then 1 else 0\n        | Sum.inr a, Sum.inl b => if a = b then -1 else 0\n        | _, _ => 0\n      let symplForm : E → E → ℝ := fun v w =>\n        Finset.univ.sum fun i => Finset.univ.sum fun j => v i * J i j * w j\n      let coordDeriv : (E → ℝ) → E → I → ℝ := fun f x i =>\n        fderiv ℝ f x (fun j => if j = i then 1 else 0)\n      let jacobi : (E → Matrix I I ℝ) → E → Prop := fun Q x =>\n        ∀ i j k : I,\n          (Finset.univ.sum fun l =>\n            Q x i l * coordDeriv (fun y => Q y j k) x l +\n            Q x j l * coordDeriv (fun y => Q y k i) x l +\n            Q x k l * coordDeriv (fun y => Q y i j) x l) = 0\n      ∃ (U : Set E) (W B : E → Matrix I I ℝ) (phi : E → Fin n → ℝ),\n        let dphi := fderiv ℝ phi (0 : E)\n        0 < n ∧ IsOpen U ∧ (0 : E) ∈ U ∧\n        (∀ i j : I,\n          ContDiffOn ℝ ⊤ (fun x => W x i j) U ∧\n          ContDiffOn ℝ ⊤ (fun x => B x i j) U) ∧\n        ContDiffOn ℝ ⊤ phi U ∧\n        (∃ x ∈ U, W x ≠ J) ∧\n        (∀ x ∈ U, (W x).transpose = -W x ∧ W x * B x = 1 ∧ B x * W x = 1) ∧\n        (∀ (a b : ℝ) (x : E), x ∈ U → jacobi (fun y => a • (-J) + b • B y) x) ∧\n        (∀ x ∈ U,\n          Matrix.charpoly ((-J) * W x) =\n            (Polynomial.X ^ n -\n              Finset.univ.sum (fun i : Fin n =>\n                Polynomial.C (phi x i) * Polynomial.X ^ (n - (i.val + 1)))) ^ 2) ∧\n        (∀ x ∈ U, ∀ i j : Fin n,\n          (Finset.univ.sum fun a => Finset.univ.sum fun b =>\n            coordDeriv (fun y => phi y i) x a * (-J) a b *\n              coordDeriv (fun y => phi y j) x b) = 0) ∧\n        (MeasureTheory.volume : MeasureTheory.Measure E)\n          {x | x ∈ U ∧ ¬ Function.Surjective (fderiv ℝ phi x)} = 0 ∧\n        ∃ ke kh kf : ℕ,\n          let m := ke + kh + 2 * kf\n          let K := Fin ke ⊕ (Fin kh ⊕ (Fin kf ⊕ Fin kf))\n          let R := (K ⊕ K) → ℝ\n          let q : R → K → ℝ := fun u i => u (Sum.inl i)\n          let p : R → K → ℝ := fun u i => u (Sum.inr i)\n          let redOmega : R → R → ℝ := fun u v =>\n            Finset.univ.sum fun i : K => q u i * p v i - p u i * q v i\n          let cross : R → R → K → K → ℝ := fun u v i j =>\n            q u i * p v j + q v i * p u j\n          let williamsonHessian : K → R → R → ℝ := fun i u v =>\n            match i with\n            | Sum.inl _ => q u i * q v i + p u i * p v i\n            | Sum.inr (Sum.inl _) => cross u v i i\n            | Sum.inr (Sum.inr (Sum.inl j)) =>\n                let i' : K := Sum.inr (Sum.inr (Sum.inr j))\n                cross u v i i + cross u v i' i'\n            | Sum.inr (Sum.inr (Sum.inr j)) =>\n                let i' : K := Sum.inr (Sum.inr (Sum.inl j))\n                cross u v i' i - cross u v i i'\n          let combination : (Fin n → ℝ) → E → ℝ := fun c x =>\n            Finset.univ.sum fun j : Fin n => c j * phi x j\n          0 < m ∧ Module.finrank ℝ (LinearMap.range dphi.toLinearMap) + m = n ∧\n          ∃ (T : R →ₗ[ℝ] E) (c : K → Fin n → ℝ),\n            (∀ u, dphi (T u) = 0) ∧\n            (∀ u v, symplForm (T u) (T v) = redOmega u v) ∧\n            (∀ v : E, dphi v = 0 →\n              ∃ u : R, ∀ w : E, dphi w = 0 → symplForm (v - T u) w = 0) ∧\n            (∀ i : K, fderiv ℝ (combination (c i)) (0 : E) = 0) ∧\n            (∀ (i : K) (u v : R),\n              fderiv ℝ (fun x : E => fderiv ℝ (combination (c i)) x (T u)) (0 : E)\n                (T v) = williamsonHessian i u v)\n",
+    "state": "preparing",
+    "target_digest": "5a1556a57211e90448a46502dda1bcf1e8b3948f5090864689487bf9b85ff8f3"
+  },
+  "target_id": "proposition"
+}

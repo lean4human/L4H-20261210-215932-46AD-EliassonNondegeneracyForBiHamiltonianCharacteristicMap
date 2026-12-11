@@ -24,6 +24,30 @@
           "value": "本题考察由辛递推算子构造的特征映射，能否出现辛可积系统中的非退化奇点。"
         }
       },
+      "review": {
+        "boundary_cases": "One degree of freedom and rank zero are admitted. The corank must be positive, and any one Williamson block type may have count zero. Rank need only be full almost everywhere.",
+        "correspondence": {
+          "conclusion": "There exist a positive number of degrees of freedom and a compatible pair whose characteristic map has an Eliasson-nondegenerate critical point.",
+          "correspondence": "A Darboux chart around the chosen point gives the coordinate model in Lean. Conversely the open coordinate domain is a symplectic manifold with the same characteristic polynomial, rank and transverse Hessian conditions.",
+          "definitions": "The formalization uses the signed coefficients of the monic square root of the recursion characteristic polynomial, the kernel modulo its symplectic radical, and the transverse Williamson Hessians.",
+          "hypotheses": "The domain carries two distinct compatible symplectic forms. The reduced characteristic components Poisson commute and are functionally independent almost everywhere in the momentum-map setup of Section 12.",
+          "reviewer": "site-review-iSHwxxHEPliCYJLsEWASn7i1HmEncEgAYAi-FgMxA4o",
+          "scope": "The frozen proposition covers the explicit existence subquestion of Problem 75. The preceding sentence invites a broader study of singularities and leaves the classification or normal form to be specified.",
+          "source_statement": "The final sentence of Problem 75 on PDF page 71 asks whether the characteristic map in the bi-Hamiltonian setup can have an Eliasson-nondegenerate singularity."
+        },
+        "dependencies": "The correspondence uses Darboux coordinates, the symplectic and nondegenerate Poisson correspondence, the momentum-map null-set condition, and the Williamson description of the Hessian span.",
+        "domains": "The geometric setup is a smooth real manifold of even positive dimension. The Lean model uses an open subset of a finite real coordinate space and the finite real coefficient space of the momentum map.",
+        "evidence": {
+          "audit_sha256": "94e65df6c3a0af6f7aa2aa95fcbc4085bb570df1c63441165fba5a415a8b3624",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c0a9cb4a114ca450221a2fbcf89ba0daa004b16cc75b03f0e5837b7b36ceeba"
+        },
+        "nonvacuity": "The target requires an open neighborhood containing the critical point, smooth invertible symplectic forms, full rank off a null set, and a full basis of transverse Williamson Hessians.",
+        "preparer": "site-publication-82e5dbd25e5312a85bbe080b4ba57adecb7c1ba8",
+        "reviewer": "site-review-iSHwxxHEPliCYJLsEWASn7i1HmEncEgAYAi-FgMxA4o",
+        "source_sha256": "4ae2d1e28e595617c7d09bdc5cfa02cd6d948df5dee08f3affc8b606a4e18d8d",
+        "target_digest": "5a1556a57211e90448a46502dda1bcf1e8b3948f5090864689487bf9b85ff8f3"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "82e5dbd25e5312a85bbe080b4ba57adecb7c1ba8",
         "sha256": "4ae2d1e28e595617c7d09bdc5cfa02cd6d948df5dee08f3affc8b606a4e18d8d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a1556a57211e90448a46502dda1bcf1e8b3948f5090864689487bf9b85ff8f3"
     }
   }

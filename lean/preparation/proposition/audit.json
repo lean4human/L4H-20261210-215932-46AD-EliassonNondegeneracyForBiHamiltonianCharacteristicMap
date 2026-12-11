@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One degree of freedom and critical rank zero are included. Separate conjuncts enforce positivity of n and a strict rank drop.",
+      "clause": "existence",
+      "conclusion": "A witness establishes that the characteristic map can have an Eliasson-nondegenerate critical point. The proposition takes the affirmative direction of the question.",
+      "definitions": "The existential ranges over the real coordinate space with n position coordinates and n momentum coordinates. Zero represents the chosen critical point in that chart.",
+      "dependencies": "Darboux coordinates for the first symplectic form place the chosen point at the origin. An open subset of the coordinate space in turn supplies a smooth real manifold.",
+      "hypotheses": "The subsequent conjuncts require positive n, a smooth compatible symplectic pair, and the reduced characteristic map with the momentum-map properties.",
+      "nonvacuity": "The existential requires an actual open neighborhood containing the chosen point and a strictly positive transverse dimension count.",
+      "quantifiers": "The question asks for some positive number of degrees of freedom, some compatible pair and some critical point. The witnesses for the pair and point appear in the remainder of the Lean proposition.",
+      "scope_and_credit": "The existential is the explicit final sentence of Bolsinov, Konyaev, and Matveev’s Problem 75. It concerns existence for the reduced characteristic map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pencil members may be degenerate, including the zero member. The two constituent forms are nondegenerate. Their distinctness as forms means inequality at some point.",
+      "clause": "symplectic-pair",
+      "conclusion": "The first form is symplectic in the chart. The inverse of W is nondegenerate Poisson, so the second form is closed. The two inverse tensors give the compatible Poisson pencil.",
+      "definitions": "The standard skew matrix J represents the first form. The smooth skew matrix field W represents the second form, and B is its two-sided inverse. The coordinate identity is the Jacobi condition for the inverse-tensor pencil.",
+      "dependencies": "Darboux’s theorem gives the constant first form. The equivalence between a nondegenerate Poisson tensor and its inverse symplectic form supplies the closedness of the second form.",
+      "hypotheses": "The neighborhood is open and contains the origin. The matrix entries are smooth there, W is pointwise invertible, and W differs from J somewhere on the neighborhood.",
+      "nonvacuity": "The forms are defined on a neighborhood of the origin with inverse identities at all its points. Equality on a whole open patch would make the coefficient map constant there, violating full rank almost everywhere.",
+      "quantifiers": "There exist the open coordinate domain and two forms. For every pair of constant real coefficients, the pencil satisfies the Jacobi identity at every point in the domain.",
+      "scope_and_credit": "Two distinct compatible symplectic structures occur in the setup immediately preceding Problem 75. The pencil spelling gives the coordinate meaning of compatibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first Lean coefficient has index zero and exponent n minus one. The last exponent is zero. For one degree of freedom the sum has one constant term.",
+      "clause": "characteristic-map",
+      "conclusion": "The pointwise matrix characteristic polynomial is the square of the reduced characteristic polynomial, whose signed coefficients are exactly the components of the map.",
+      "definitions": "The inverse of J is negative J, so negative J multiplied by W is the recursion operator in the paper’s order. The map is the list of coefficients with the paper’s minus-sign convention.",
+      "dependencies": "The standard symplectic matrix squares to minus the identity. The formalization uses the matrix characteristic polynomial and a sum over the finite coefficient index type.",
+      "hypotheses": "The pair consists of invertible skew forms on a real space of even dimension. The identity requires that the characteristic polynomial be the square of a monic polynomial of degree n.",
+      "nonvacuity": "The degree and leading coefficient require a monic root. Uniqueness of the monic square root over the reals determines the coefficient map.",
+      "quantifiers": "The polynomial equality is required at every point of the open domain. Equality in the polynomial ring enforces equality across all coefficients.",
+      "scope_and_credit": "The recursion operator and signed squared polynomial occur immediately before Problem 75. Evaluating the matrix and coefficients at a point makes the paper’s pointwise notation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A critical point lies inside the allowed measure-zero exceptional set. The volume condition counts only the points of the chosen open neighborhood.",
+      "clause": "momentum-map",
+      "conclusion": "The characteristic functions form a Poisson-commuting and almost-everywhere independent family, as in the momentum-map context of Section 12.",
+      "definitions": "The bracket contracts two component differentials with the inverse of the first symplectic form. Full rank for a differential into the n-dimensional coefficient space is surjectivity.",
+      "dependencies": "The coordinate formula uses the differential and the inverse of J. Smooth positive densities in the chart have the same null sets as the coordinate volume.",
+      "hypotheses": "The coefficient map is smooth in the domain. The first form supplies the bracket, and the Darboux chart supplies the measure of the exceptional set.",
+      "nonvacuity": "An open neighborhood of the origin has positive volume. A map with nowhere-surjective differential on that neighborhood fails the volume condition.",
+      "quantifiers": "The Poisson bracket vanishes for every ordered pair of components at every point of the domain. Surjectivity of the differential holds almost everywhere on that domain.",
+      "scope_and_credit": "Page 68 defines the momentum mapping using almost-everywhere independent integrals. Page 71 identifies the reduced characteristic map as the momentum mapping.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank zero the kernel is the whole tangent space and its radical is zero. Positive rank gives a radical generated by the component Hamiltonian directions.",
+      "clause": "transverse-space",
+      "conclusion": "The derivative rank is strictly less than n. The induced map from the standard symplectic space to the kernel modulo its radical is a symplectic isomorphism.",
+      "definitions": "The image of T lies in the differential kernel. The difference between a kernel vector and its representative pairs to zero with the kernel, placing the difference in the radical.",
+      "dependencies": "Pairwise Poisson commutation puts the component Hamiltonian vectors into the differential kernel. These vectors span the symplectic orthogonal of the kernel.",
+      "hypotheses": "The map T preserves the standard transverse symplectic form. The derivative rank plus the transverse count equals n, and the transverse count is positive.",
+      "nonvacuity": "Preservation of the nondegenerate transverse form gives injectivity into the quotient. The representative clause gives surjectivity, and the positive count gives a nonzero transverse space.",
+      "quantifiers": "The rank and quotient conditions refer to one chosen point. Every vector in its differential kernel is represented by the linear map T modulo the radical.",
+      "scope_and_credit": "Pages 70 and 71 distinguish rank-drop critical points from changes in recursion-operator algebraic type. The quotient specifies the geometry for the Eliasson condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any one block count can vanish. The separate positive-corank test excludes simultaneous vanishing of all counts. One elliptic block is permitted.",
+      "clause": "williamson-blocks",
+      "conclusion": "The Lean Hessians agree with the elliptic, hyperbolic and two focus-focus generators displayed in the manuscript, including the order of the terms in the antisymmetric focus-focus generator.",
+      "definitions": "The finite index sums allocate one coordinate pair per elliptic or hyperbolic block and two per focus-focus block. The symmetric cross term is the Hessian of a position coordinate times a momentum coordinate.",
+      "dependencies": "The Williamson quadratic blocks describe Cartan subalgebras of linear Hamiltonian endomorphisms on the transverse symplectic space. Passing to Hessians keeps the span.",
+      "hypotheses": "The coordinates on the transverse model have the standard symplectic form. The transverse count adds the elliptic and hyperbolic counts and twice the focus-focus count.",
+      "nonvacuity": "The two focus-focus generators are independent and different blocks use disjoint coordinate pairs. The displayed Hessians give exactly the prescribed number of independent generators.",
+      "quantifiers": "The elliptic, hyperbolic and focus-focus block counts are existential natural numbers. The model prescribes one Hessian per elliptic or hyperbolic block and two per focus-focus block.",
+      "scope_and_credit": "Problem 75 invokes Eliasson nondegeneracy. The frozen manuscript uses the standard transverse Williamson blocks to spell out the condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank zero every coefficient vector qualifies. At positive rank the differential test selects the combinations used in the transverse Hessian criterion.",
+      "clause": "hessian-basis",
+      "conclusion": "The coefficient vectors with vanishing differential form a space of dimension equal to the corank. Their Hessian image contains that many independent standard generators and therefore equals their span.",
+      "definitions": "The combination is a constant real linear combination of the characteristic components. The iterated derivative is its Hessian at the point, evaluated on representatives supplied by T.",
+      "dependencies": "The correspondence uses the derivative rank formula, Poisson commutation, and the symplectic isomorphism between the transverse model and the quotient of the kernel.",
+      "hypotheses": "Each selected combination is critical and the components Poisson commute. Differentiating the bracket then makes its Hessian vanish against the Hamiltonian directions, so it descends to the quotient.",
+      "nonvacuity": "Every prescribed Hessian requires a corresponding witness combination. Independence of the prescribed Hessians gives a full basis on the transverse space.",
+      "quantifiers": "Each standard transverse generator has a real coefficient vector whose linear combination has zero differential at the origin. The Hessian equality applies to every pair of transverse vectors.",
+      "scope_and_credit": "The Hessian test formalizes the explicit Eliasson existence question using the standard nondegeneracy criterion for the transverse quotient.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c0a9cb4a114ca450221a2fbcf89ba0daa004b16cc75b03f0e5837b7b36ceeba",
+  "repository": "lean4human/L4H-20261210-215932-46AD-EliassonNondegeneracyForBiHamiltonianCharacteristicMap",
+  "reviewer_operation": "site-review-iSHwxxHEPliCYJLsEWASn7i1HmEncEgAYAi-FgMxA4o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the explicit existence sentence of Problem 75 on page 71 and its setup on pages 68 and 70–71. The anchored clauses account for positive-dimensional existence, the compatible pair, the signed reduced polynomial, the momentum-map assumptions, the critical rank, the transverse symplectic quotient, and the full Hessian basis. The preceding research invitation gives no further definite assertion for this registered subquestion.",
+  "source_digest": "4ae2d1e28e595617c7d09bdc5cfa02cd6d948df5dee08f3affc8b606a4e18d8d",
+  "target_id": "proposition"
+}
